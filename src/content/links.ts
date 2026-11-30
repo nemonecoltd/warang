@@ -11,6 +11,8 @@ export const SNS = {
   plants: "https://plants.nemoneai.com",
   // 네이버 지도의 와랑스튜디오 장소(제주 제주시 한경면 낙조길 196-18)
   naverMap: "https://map.naver.com/p/entry/place/2065456826",
+  // 같은 장소의 네이버 예약 탭(히어로 '예약하기' 버튼)
+  naverBooking: "https://map.naver.com/p/entry/place/2065456826?c=14.95,0,0,0,dh&placePath=%2Fticket%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611301800%26locale%3Dko%26svcName%3Dmap_pcv5%26entry%3Dbmp",
 } as const;
 
 export type NavItem = { label: string; href: string; external: boolean };
