@@ -10,4 +10,4 @@ export const SAMPLE = process.env.NEXT_PUBLIC_SAMPLE === "1";
 
 // 페이지별 metadata는 layout의 alternates/openGraph를 통째로 덮어쓰므로 공통 값을 여기서 가져다 쓴다
 export const RSS_TYPES = { "application/rss+xml": "/rss.xml" };
-export const OG_BASE = { type: "website" as const, siteName: "WARANG STUDIO", locale: "ko_KR" };
+export const OG_BASE = { type: "website" as const, siteName: "와랑스튜디오", locale: "ko_KR" };

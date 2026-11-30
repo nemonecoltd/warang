@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "와랑에서 발견한 것들", robots: { index: false, follow: false } };
   const canonical = `${SITE_URL}/story/${id}`;
   return {
-    title: `${post.title} — WARANG STUDIO`,
+    title: `${post.title} | 와랑스튜디오`,
     description: post.excerpt,
     alternates: { canonical, types: RSS_TYPES },
     openGraph: { ...OG_BASE, type: "article", title: post.title, description: post.excerpt, url: canonical, images: post.image_url ? [{ url: largestSrc(post.image_url), alt: post.title }] : undefined },
@@ -43,8 +43,8 @@ export default async function StoryPostPage({ params }: Props) {
     datePublished: post.created_at ?? undefined,
     image: post.image_url ?? undefined,
     mainEntityOfPage: `${SITE_URL}/story/${id}`,
-    author: { "@type": "Organization", name: "WARANG STUDIO" },
-    publisher: { "@type": "Organization", name: "WARANG STUDIO" },
+    author: { "@type": "Organization", name: "와랑스튜디오", alternateName: "WARANG STUDIO" },
+    publisher: { "@type": "Organization", name: "와랑스튜디오", alternateName: "WARANG STUDIO" },
   };
 
   return (

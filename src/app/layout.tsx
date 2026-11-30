@@ -11,14 +11,14 @@ import { SNS } from "@/content/links";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "WARANG STUDIO — 제주 서쪽, 바람이 머무는 공간",
+  title: "와랑스튜디오 (WARANG STUDIO) | 제주 중산간 공유 워케이션 스튜디오",
   description:
-    "제주 서쪽에서 시작된 공간과 삶의 이야기. 건축, 식물, 일상 그리고 아직 실현되지 않은 프로젝트를 꿈꾸는 곳. A NEMONE PROJECT.",
+    "제주도 한적한 중산간 마을에 위치한 공유 워케이션 스튜디오, 와랑스튜디오. 감각적인 건축과 인테리어 속에서 집중하여 창작과 업무를 하고, 고즈넉한 휴식과 힐링을 함께 할 수 있는 곳입니다. 제주공항에서 1시간 이내, 무료 주차 가능.",
   // 공개 상태(기본). 비공개 점검 빌드만 NEXT_PUBLIC_INDEXABLE=0 으로 색인을 막는다
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
-  applicationName: "WARANG STUDIO",
+  applicationName: "와랑스튜디오",
   verification: { google: "eHAc5WBdeiR9-l5T2HvCw1v4XTdjKghnA3JCCSz-YAk", other: { "naver-site-verification": "4d94543330b6f1e9ab93f29f5816f2a3de181585" } },
-  openGraph: { ...OG_BASE, url: SITE_URL },
+  openGraph: { ...OG_BASE, url: SITE_URL, title: "와랑스튜디오 | 제주 중산간 공유 워케이션 스튜디오", description: "제주도 한적한 중산간 마을에 위치한 공유 워케이션 스튜디오입니다. 감각적인 건축과 인테리어 속에서 집중하여 창작과 업무를 할 수 있고, 고즈넉한 휴식과 힐링을 함께 할 수 있는 곳입니다. 주변에 다양한 맛집과 힐링을 위한 스팟, 예술가 마을이 있습니다. 제주공항에서 1시간 이내 도착 가능하며, 무료 주차가 가능합니다." },
   twitter: { card: "summary_large_image" },
   alternates: { types: RSS_TYPES },
 };
@@ -28,10 +28,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness"],
       "@id": `${SITE_URL}/#organization`,
-      name: "WARANG STUDIO",
-      alternateName: "와랑스튜디오",
+      description: "제주도 한적한 중산간 마을에 위치한 공유 워케이션 스튜디오입니다. 감각적인 건축과 인테리어 속에서 집중하여 창작과 업무를 할 수 있고, 고즈넉한 휴식과 힐링을 함께 할 수 있는 곳입니다. 주변에 다양한 맛집과 힐링을 위한 스팟, 예술가 마을이 있습니다. 제주공항에서 1시간 이내 도착 가능하며, 무료 주차가 가능합니다.",
+      amenityFeature: [{ "@type": "LocationFeatureSpecification", name: "무료 주차", value: true }],
+      name: "와랑스튜디오",
+      alternateName: ["WARANG STUDIO", "와랑 스튜디오", "와랑"],
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       email: "contact@nemoneai.com",
@@ -41,7 +43,7 @@ const jsonLd = {
       parentOrganization: { "@type": "Organization", name: "네모네주식회사", url: SNS.nemone },
       sameAs: [SNS.instagram, SNS.youtube, SNS.blog, SNS.facebook],
     },
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "WARANG STUDIO", inLanguage: "ko", publisher: { "@id": `${SITE_URL}/#organization` } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "와랑스튜디오", alternateName: "WARANG STUDIO", inLanguage: "ko", publisher: { "@id": `${SITE_URL}/#organization` } },
   ],
 };
 export const viewport: Viewport = { themeColor: "#f2efea" };

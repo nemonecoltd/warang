@@ -17,7 +17,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>WARANG STUDIO — 와랑에서 발견한 것들</title>
+    <title>와랑스튜디오 — 와랑에서 발견한 것들</title>
     <link>${SITE_URL}/story</link>
     <description>와랑스튜디오에서 느꼈던 것들, 행동했던 것들, 그리고 변화된 이야기들.</description>
     <language>ko</language>

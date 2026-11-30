@@ -7,10 +7,10 @@ import { imageProps } from "@/lib/images";
 import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "와랑에서 발견한 것들 — WARANG STORY",
+  title: "와랑에서 발견한 것들 | 와랑스튜디오",
   description: "와랑스튜디오에서 느꼈던 것들, 행동했던 것들, 그리고 변화된 이야기들. 제주의 공간·식물·일상에 관한 기록.",
   alternates: { canonical: "/story", types: RSS_TYPES },
-  openGraph: { ...OG_BASE, title: "와랑에서 발견한 것들 — WARANG STORY", description: "와랑스튜디오에서 느꼈던 것들, 행동했던 것들, 그리고 변화된 이야기들.", url: "/story" },
+  openGraph: { ...OG_BASE, title: "와랑에서 발견한 것들 | 와랑스튜디오", description: "와랑스튜디오에서 느꼈던 것들, 행동했던 것들, 그리고 변화된 이야기들.", url: "/story" },
 };
 
 const INTRO =
