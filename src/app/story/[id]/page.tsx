@@ -57,6 +57,18 @@ export default async function StoryPostPage({ params }: Props) {
         // eslint-disable-next-line @next/next/no-img-element
         <img {...imageProps(post.image_url, "(min-width:768px) 768px, 100vw")} alt={post.title} className="mt-10 h-auto w-full" decoding="async" />
       )}
+      {post.video && (
+        <div className={`mt-10 overflow-hidden bg-black ${post.video.short ? "mx-auto aspect-[9/16] w-full max-w-[360px]" : "aspect-video w-full"}`}>
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube.com/embed/${post.video.id}?rel=0`}
+            title={`${post.title} 영상`}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        </div>
+      )}
       <div className="warang-prose mt-12" dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.body_html ?? "", post.title) }} />
 
       <AdSlot />

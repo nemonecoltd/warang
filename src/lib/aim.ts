@@ -10,13 +10,21 @@ export type Post = {
   created_at: string | null;
   excerpt: string;          // 카드용 요약(HTML 제거, 약 90자)
   body_html?: string;       // 상세용 본문(HTML)
+  video?: { id: string; short: boolean } | null;   // 상세용 유튜브 영상(맛매치 글의 video_url)
   sample?: boolean;
 };
 
 const stripHtml = (html: string) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const byNewest = (a: Post, b: Post) => (b.created_at ?? "").localeCompare(a.created_at ?? "");
 
-type RawPost = { id: number; title?: string; image_url?: string | null; created_at?: string | null; body_text?: string | null };
+type RawPost = { id: number; title?: string; image_url?: string | null; created_at?: string | null; body_text?: string | null; video_url?: string | null };
+
+// 유튜브 주소(watch·youtu.be·embed·shorts·live) → 영상 ID. 쇼츠는 세로 틀로 보여주려고 short 표시를 같이 돌려 준다.
+const YT = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|live\/|watch\?v=|watch\?.+&v=))([^&?\/]{11})/;
+export function youtubeOf(url?: string | null): { id: string; short: boolean } | null {
+  const m = url ? url.match(YT) : null;
+  return m ? { id: m[1], short: /youtube\.com\/shorts\//.test(url ?? "") } : null;
+}
 const toPost = (p: RawPost, withBody: boolean): Post => ({
   id: Number(p.id),
   title: p.title ?? "",
@@ -83,7 +91,7 @@ export async function getPost(id: number): Promise<Post | null> {
   if (!SPECIAL_ID) return SAMPLE ? SAMPLE_POSTS.find((p) => p.id === id) ?? null : null;
   const raw = await fetchRawPost(id);
   if (!raw) return null;
-  return { ...toPost(raw, false), body_html: splitInlineImages(id, raw.body_text ?? "").html };
+  return { ...toPost(raw, false), body_html: splitInlineImages(id, raw.body_text ?? "").html, video: youtubeOf(raw.video_url) };
 }
 
 // 분리한 본문 이미지 한 장(/story-media/{글}/{번호}용).
