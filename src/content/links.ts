@@ -3,8 +3,7 @@ export const SNS = {
   blog: "https://blog.naver.com/warangstudio",
   youtube: "https://www.youtube.com/@warang-studio",
   instagram: "https://www.instagram.com/warangstudio.jeju/",
-  facebook:
-    "https://www.facebook.com/p/%EC%99%80%EB%9E%91%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4-61582407354119/",
+  facebook: "https://www.facebook.com/warangstudio",
   nemone: "https://nemoneai.com",                 // 네모네 포털
   home: "https://home.nemoneai.com",               // 네모네 주식회사 홈페이지(회사 소개)
   architectureStory: "https://nemoneai.com/special/1",
